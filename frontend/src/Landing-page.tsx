@@ -48,43 +48,6 @@ const AnimatedText = ({ children, delay = 0, className = "" }: AnimatedTextProps
   )
 }
 
-// Komponen untuk statistik dengan animasi counter
-// const StatCounter = ({ value, label, delay = 0 }: StatCounterProps) => {
-//   const ref = useRef(null)
-//   const isInView = useInView(ref, { once: true, amount: 0.5 })
-//   const controls = useAnimation()
-
-//   useEffect(() => {
-//     if (isInView) {
-//       controls.start("visible")
-//     }
-//   }, [isInView, controls])
-
-//   return (
-//     <motion.div
-//       ref={ref}
-//       initial="hidden"
-//       animate={controls}
-//       variants={{
-//         hidden: { opacity: 0, scale: 0.8 },
-//         visible: { opacity: 1, scale: 1 },
-//       }}
-//       transition={{ duration: 0.6, delay }}
-//       className="flex flex-col items-center"
-//     >
-//       <motion.span
-//         className="text-4xl md:text-5xl font-bold text-primary"
-//         initial={{ opacity: 0 }}
-//         animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-//         transition={{ duration: 2 }}
-//       >
-//         {value}
-//       </motion.span>
-//       <span className="text-sm md:text-base text-muted-foreground mt-2">{label}</span>
-//     </motion.div>
-//   )
-// }
-
 
 
 export default function LandingPage() {
@@ -182,59 +145,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Statistics Section */}
-      {/* <section className="py-20 bg-primary/5 flex justify-center">
-        <div className="container px-4">
-          <div className="max-w-3xl mx-auto text-center mb-16">
-            <AnimatedText delay={0.1}>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">Dampak Kita Terhadap Lingkungan</h2>
-            </AnimatedText>
 
-            <AnimatedText delay={0.3}>
-              <p className="text-lg text-muted-foreground">
-                Setiap tindakan kecil memiliki dampak besar. Bersama-sama, kita dapat membuat perubahan yang berarti
-                untuk lingkungan.
-              </p>
-            </AnimatedText>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <StatCounter value="8.3M" label="Ton sampah plastik di lautan setiap tahun" delay={0.2} />
-            <StatCounter value="40%" label="Sungai di Indonesia tercemar berat" delay={0.4} />
-            <StatCounter value="350K" label="Hektar hutan hilang setiap tahun" delay={0.6} />
-            <StatCounter value="78%" label="Kota di Indonesia rawan banjir" delay={0.8} />
-          </div>
-        </div>
-      </section> */}
-
-      {/* Call to Action Section */}
-      {/* <section className="py-20 bg-gradient-to-r from-primary/90 to-primary/70 text-white">
-        <div className="container px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <AnimatedText delay={0.1}>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">Bergabunglah Dalam Perubahan</h2>
-            </AnimatedText>
-
-            <AnimatedText delay={0.3}>
-              <p className="text-xl mb-8">
-                Bersama-sama, kita dapat menciptakan lingkungan yang lebih bersih, lebih sehat, dan lebih berkelanjutan
-                untuk generasi mendatang.
-              </p>
-            </AnimatedText>
-
-            <AnimatedText delay={0.5}>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button size="lg" className="bg-white text-primary hover:bg-white/90">
-                  Mulai Sekarang
-                </Button>
-                <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
-                  Pelajari Lebih Lanjut
-                </Button>
-              </div>
-            </AnimatedText>
-          </div>
-        </div>
-      </section> */}
 
       {/* Features Section */}
       <section className="py-20 bg-white dark:bg-gray-900 flex justify-center">
@@ -320,73 +231,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      {/* <section className="py-20 bg-gray-50 dark:bg-gray-800 flex justify-center">
-        <div className="container px-4">
-          <div className="max-w-3xl mx-auto text-center mb-16">
-            <AnimatedText delay={0.1}>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">Apa Kata Mereka Tentang Ecoradar</h2>
-            </AnimatedText>
 
-            <AnimatedText delay={0.3}>
-              <p className="text-lg text-muted-foreground">
-                Dengarkan pengalaman dari para pengguna dan mitra kami dalam menggunakan Ecoradar untuk mengatasi isu
-                lingkungan.
-              </p>
-            </AnimatedText>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <AnimatedText delay={0.4}>
-              <div className="bg-white dark:bg-gray-700 p-6 rounded-lg shadow">
-                <div className="flex items-center mb-4">
-                  <div className="h-12 w-12 rounded-full bg-gray-200 dark:bg-gray-600"></div>
-                  <div className="ml-4">
-                    <h4 className="font-bold">Ahmad Fauzi</h4>
-                    <p className="text-sm text-muted-foreground">Aktivis Lingkungan</p>
-                  </div>
-                </div>
-                <p className="italic text-muted-foreground">
-                  "Ecoradar telah membantu kami mengidentifikasi hotspot pencemaran sungai dan mengorganisir kegiatan
-                  pembersihan yang lebih efektif. Platform ini sangat intuitif dan kaya data."
-                </p>
-              </div>
-            </AnimatedText>
-
-            <AnimatedText delay={0.6}>
-              <div className="bg-white dark:bg-gray-700 p-6 rounded-lg shadow">
-                <div className="flex items-center mb-4">
-                  <div className="h-12 w-12 rounded-full bg-gray-200 dark:bg-gray-600"></div>
-                  <div className="ml-4">
-                    <h4 className="font-bold">Siti Rahayu</h4>
-                    <p className="text-sm text-muted-foreground">Kepala Dinas Lingkungan Hidup</p>
-                  </div>
-                </div>
-                <p className="italic text-muted-foreground">
-                  "Dengan Ecoradar, kami dapat memantau kondisi tempat sampah di seluruh kota dan mengalokasikan sumber
-                  daya dengan lebih efisien. Ini adalah alat yang sangat berharga bagi kami."
-                </p>
-              </div>
-            </AnimatedText>
-
-            <AnimatedText delay={0.8}>
-              <div className="bg-white dark:bg-gray-700 p-6 rounded-lg shadow">
-                <div className="flex items-center mb-4">
-                  <div className="h-12 w-12 rounded-full bg-gray-200 dark:bg-gray-600"></div>
-                  <div className="ml-4">
-                    <h4 className="font-bold">Budi Santoso</h4>
-                    <p className="text-sm text-muted-foreground">Warga Peduli Lingkungan</p>
-                  </div>
-                </div>
-                <p className="italic text-muted-foreground">
-                  "Sebagai warga yang tinggal di kawasan rawan banjir, Ecoradar memberikan informasi yang sangat
-                  berharga untuk kesiapsiagaan kami. Visualisasi datanya sangat membantu."
-                </p>
-              </div>
-            </AnimatedText>
-          </div>
-        </div>
-      </section> */}
 
       {/* Final CTA Section */}
       <section className="py-20 bg-gray-50 dark:bg-gray-900 flex justify-center">
